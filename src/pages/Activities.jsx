@@ -1,0 +1,27 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, Brush, CalendarDays, Camera, Music2, Palette, PartyPopper, Trophy } from 'lucide-react'
+import CTASection from '../components/CTASection'
+import SectionHeading from '../components/SectionHeading'
+
+const activityItems = [
+  { title: 'Art & little creations', category: 'Creative', image: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=88', text: 'Colour, texture and imagination come together through playful art experiences.' },
+  { title: 'Music & movement', category: 'Creative', image: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=900&q=88', text: 'Songs, rhythm and movement help children express themselves with joy.' },
+  { title: 'Outdoor play day', category: 'Play', image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=88', text: 'Active play gives children space to move, cooperate and build confidence.' },
+  { title: 'Nature explorers', category: 'Discovery', image: 'https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=900&q=88', text: 'Little observations turn the world around us into a place of discovery.' },
+  { title: 'Celebration moments', category: 'Celebrations', image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=88', text: 'Shared celebrations help children experience belonging and community.' },
+  { title: 'Stories & role play', category: 'Discovery', image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=88', text: 'Stories and pretend play nurture language, empathy and imagination.' },
+]
+const filters = ['All', 'Creative', 'Play', 'Discovery', 'Celebrations']
+
+export default function Activities() {
+  const [active, setActive] = useState('All')
+  const visibleItems = useMemo(() => active === 'All' ? activityItems : activityItems.filter(item => item.category === active), [active])
+  return <div className="activities-page">
+    <section className="activities-hero"><div className="activities-hero-image"><img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=2000&q=90" alt="Children enjoying a school activity"/></div><div className="activities-hero-overlay"/><div className="container activities-hero-content"><div className="campus-breadcrumb"><Link to="/">Home</Link><span>/</span><b>Activities</b></div><span className="academics-kicker"><PartyPopper size={14}/> SCHOOL LIFE</span><h1>Little moments.<br/><em>Big memories.</em></h1><p>Every activity is a chance to discover something new, make a friend and enjoy being a child.</p><Link to="/gallery" className="academics-hero-cta">Explore school moments <ArrowRight size={17}/></Link></div></section>
+    <section className="activities-intro"><div className="container activities-intro-inner"><div><span className="eyebrow">LEARNING BEYOND BOOKS</span><h2>Curiosity doesn't<br/><em>sit still.</em></h2></div><p>From creative corners to outdoor adventures, children learn through experiences that invite them to participate, explore and express their ideas.</p></div></section>
+    <section className="activities-gallery-section"><div className="container"><div className="activities-gallery-heading"><SectionHeading eyebrow="EXPLORE OUR ACTIVITIES" title="Something wonderful every day" text="Browse the different ways little learners play, create, celebrate and discover."/><span className="activities-count"><Camera size={16}/> {visibleItems.length} experiences</span></div><div className="activity-filter-row" role="group" aria-label="Filter activities">{filters.map(filter => <button type="button" key={filter} className={active === filter ? 'active' : ''} onClick={() => setActive(filter)}>{filter}</button>)}</div><div className="activities-photo-grid">{visibleItems.map((item, index) => <article className="activity-photo-card" key={item.title}><div className="activity-photo"><img src={item.image} alt={item.title} loading="lazy"/><span className="activity-photo-number">0{index + 1}</span><span className="activity-photo-category">{item.category}</span></div><div className="activity-photo-copy"><h3>{item.title}</h3><p>{item.text}</p><Link to="/contact" aria-label={`Enquire about ${item.title}`}><ArrowUpRight size={19}/></Link></div></article>)}</div></div></section>
+    <section className="activities-values-section"><div className="container activities-values-inner"><div className="activities-values-photo"><img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1100&q=88" alt="Children playing outdoors" loading="lazy"/></div><div className="activities-values-copy"><span className="eyebrow">PLAY IS POWERFUL</span><h2>Play is serious business for <em>little minds.</em></h2><p>Through joyful activities, children practise sharing, listening, trying again and celebrating small achievements. The goal is not perfection — it is confident participation.</p><div className="activities-value-points"><span><Palette/> Creative expression</span><span><Trophy/> Confidence through play</span><span><Music2/> Friendship & teamwork</span><span><Brush/> Hands-on discovery</span></div><Link to="/admission" className="btn btn-primary">Meet our school <ArrowRight size={16}/></Link></div></div></section>
+    <CTASection />
+  </div>
+}

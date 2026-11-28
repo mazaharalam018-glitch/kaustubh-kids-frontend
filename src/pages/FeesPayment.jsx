@@ -1,0 +1,12 @@
+import { useState } from 'react'
+import { CreditCard, LockKeyhole, ShieldCheck } from 'lucide-react'
+import PageHero from '../components/PageHero'
+import FormField from '../components/FormField'
+
+export default function FeesPayment() {
+  const [submitted, setSubmitted] = useState(false)
+  return <>
+    <PageHero eyebrow="SIMPLE & CONVENIENT" title="School fees, made easier." text="Enter the student and fee details below, then contact the school team to confirm the payment process." />
+    <section className="section payment-section"><div className="container payment-layout"><div className="payment-intro"><span className="eyebrow">ONLINE FEE PAYMENT</span><h2>A simpler way to take care of school fees.</h2><p>Enter the student details and fee information to continue. Please confirm the amount and payment instructions with the school before making a payment.</p><div className="payment-benefits"><span><ShieldCheck /> Payment details made simple</span><span><LockKeyhole /> Student details kept together</span><span><CreditCard /> Clear guidance from the school team</span></div></div><div className="payment-card"><div className="payment-card-head"><span className="payment-icon"><CreditCard /></span><div><h3>Pay school fees</h3><p>Student & payment details</p></div><span className="secure-label"><LockKeyhole size={13} /> Secure form</span></div>{submitted && <div className="success-note">Your fee details are ready. Please contact the school to complete payment.</div>}<form onSubmit={e => { e.preventDefault(); setSubmitted(true) }}><FormField label="Student registration number" name="registration" placeholder="Enter registration number" required /><FormField label="Student name" name="student" placeholder="Enter student's full name" required /><FormField label="Parent / Guardian mobile" name="mobile" type="tel" placeholder="+91 00000 00000" required /><div className="form-grid"><FormField label="Class / Programme" name="class" options={['Playgroup', 'Nursery', 'LKG', 'UKG']} required /><FormField label="Fee type" name="feeType" options={['Tuition Fee', 'Admission Fee', 'Activity Fee', 'Other']} required /></div><FormField label="Amount (₹)" name="amount" type="number" placeholder="Enter amount" required /><button className="btn btn-primary form-submit full-width" type="submit"><LockKeyhole size={16} /> Continue to payment</button></form><div className="payment-footer"><ShieldCheck size={15} /> Contact the school for payment confirmation and receipt.</div></div></div></section>
+  </>
+}

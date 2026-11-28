@@ -1,0 +1,13 @@
+import { useState } from 'react'
+import { Heart, HandHeart, ShieldCheck } from 'lucide-react'
+import PageHero from '../components/PageHero'
+import FormField from '../components/FormField'
+
+export default function Donation() {
+  const [amount, setAmount] = useState('1000')
+  const [sent, setSent] = useState(false)
+  return <>
+    <PageHero eyebrow="A LITTLE KINDNESS GOES A LONG WAY" title="Support brighter beginnings." text="Your generosity can help nurture a more welcoming and inspiring learning environment for children." />
+    <section className="section donation-section"><div className="container donation-layout"><div className="donation-copy"><span className="donation-heart"><Heart /></span><span className="eyebrow">SUPPORT OUR MISSION</span><h2>Every little contribution can make a difference.</h2><p>We appreciate your interest in supporting the school. Use this form to share your details and intended contribution. The school can provide the appropriate donation and payment information.</p><div className="donation-points"><span><HandHeart /> Support learning opportunities</span><span><Heart /> Help create joyful spaces</span><span><ShieldCheck /> Receive payment confirmation after gateway setup</span></div><img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=1000&q=85" alt="Children enjoying a happy outdoor moment" /></div><div className="donation-form-card"><div className="form-panel-heading"><span className="eyebrow">DONOR DETAILS</span><h3>Make a contribution</h3><p>Choose an amount or enter your own.</p></div>{sent && <div className="success-note">Thank you for your interest. Please contact the school to complete your contribution.</div>}<form onSubmit={e => { e.preventDefault(); setSent(true) }}><FormField label="Donor name" name="donor" placeholder="Enter your name" required /><FormField label="Email address" name="email" type="email" placeholder="you@example.com" required /><FormField label="Mobile number" name="mobile" type="tel" placeholder="+91 00000 00000" required /><div className="form-field"><span>Choose donation amount</span><div className="amount-options">{['500', '1000', '2500', '5000'].map(a => <button type="button" className={amount === a ? 'selected' : ''} onClick={() => setAmount(a)} key={a}>₹{Number(a).toLocaleString('en-IN')}</button>)}</div></div><FormField label="Donation amount (₹)" name="amount" type="number" placeholder="Enter amount" required value={amount} onChange={e => setAmount(e.target.value)} /><FormField label="Message (optional)" name="message" placeholder="Write a note..." textarea /><button className="btn btn-primary form-submit full-width" type="submit"><Heart size={16} /> Continue to donate</button></form></div></div></section>
+  </>
+}
